@@ -62,8 +62,8 @@ create policy "Users insert own profile" on public.profiles for insert with chec
 create policy "Users update own profile" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 
 create policy "Approved creator directory is public" on public.creator_profiles for select using (status = 'approved');
-create policy "Users apply as creators" on public.creator_profiles for insert with check (auth.uid() = user_id and status = 'pending');
-create policy "Creator may update own application fields" on public.creator_profiles for update using (auth.uid() = user_id and status = 'pending') with check (auth.uid() = user_id and status = 'pending');
+create policy "Users apply as creators" on public.creator_profiles for insert with check (auth.uid() = user_id and status = 'pending' and age_verified = false and consent_verified = false);
+create policy "Creator may update own application fields" on public.creator_profiles for update using (auth.uid() = user_id and status = 'pending') with check (auth.uid() = user_id and status = 'pending' and age_verified = false and consent_verified = false);
 
 create policy "Published public videos are viewable anonymously" on public.videos for select using (
   status = 'published' and visibility = 'public'
